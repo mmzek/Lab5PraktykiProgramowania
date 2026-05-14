@@ -19,3 +19,12 @@ def multiply(a: int, b: int) -> int:
 def divide(a: int, b: int) -> float:
     """This is devide function"""
     return a / b
+
+
+def natural_to_binary(num: int) -> str:
+    """Convert a natural number to binary string"""
+    if num < 0 or num > 100:
+        raise ValueError("Number out of range")
+    if not isinstance(num, int):
+        raise TypeError("Number must be a string")
+    return bin(num)[2:]

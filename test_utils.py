@@ -1,5 +1,6 @@
 import pytest
 import utils
+from unittest import TestCase
 
 
 @pytest.mark.parametrize(
@@ -30,3 +31,25 @@ def test_multiply(a, b, expected):
 def test_divide(a, b, expected):
     result = utils.divide(a, b)
     assert result == expected
+
+
+class DriverTestCase(TestCase):
+    def test_convert_0(self):
+        self.assertEqual(utils.natural_to_binary(0), "0")
+
+    def test_convert_1(self):
+        self.assertEqual(utils.natural_to_binary(1), "1")
+
+    def test_convert_10(self):
+        self.assertEqual(utils.natural_to_binary(10), "1010")
+
+    def test_convert_100(self):
+        self.assertEqual(utils.natural_to_binary(100), "1100100")
+
+    def test_number_above_range(self):
+        with self.assertRaises(ValueError):
+            utils.natural_to_binary(101)
+
+    def test_float_number(self):
+        with self.assertRaises(TypeError):
+            utils.natural_to_binary(2.5)
