@@ -1,4 +1,6 @@
 """Functions used by other modules"""
+
+
 def add(a: int, b: int) -> int:
     """This is adding two numbers"""
     return a + b
